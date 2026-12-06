@@ -33,9 +33,10 @@ The dataset is used for educational and research purposes.
 
 ## Technologies
 
-- Python
+- Python 3.12
 - Pandas and NumPy
 - Scikit-learn
+- TensorFlow and Keras
 - Matplotlib
 - Seaborn
 - Jupyter Notebook
@@ -47,24 +48,30 @@ The dataset is used for educational and research purposes.
 ```text
 stock-direction-prediction/
 ├── data/
-│   ├── raw/
-│   └── processed/
+│   └── raw/
+│       └── msft.us.txt
 ├── notebooks/
+│   ├── 00_exploratory_analysis.ipynb
 │   ├── 01_random_forest.ipynb
 │   ├── 02_logistic_regression.ipynb
 │   └── 03_lstm.ipynb
 ├── src/
+│   ├── __init__.py
 │   ├── preprocessing.py
 │   ├── features.py
 │   └── evaluation.py
-├── tests/
-├── models/
-├── reports/
+├── .gitignore
 ├── requirements.txt
 └── README.md
 ```
 
-Some notebooks and modules are placeholders for future development.
+### Shared Python Modules
+
+- `preprocessing.py`: Dataset loading, data cleaning, and chronological train/test splitting.
+- `features.py`: Feature engineering, target variable creation, and model data preparation.
+- `evaluation.py`: Standardized model evaluation metrics and majority-class baseline comparisons.
+
+The shared modules ensure consistent data preparation and evaluation across all three machine learning models while reducing duplicated code.
 
 ## Methodology
 
@@ -80,7 +87,7 @@ Initial analysis includes:
 
 ### 2. Feature Engineering
 
-The initial Random Forest model uses four features:
+All three machine learning models utilize the same four engineered features to ensure consistency when comparing model performance.
 
 | Feature | Description |
 |---|---|
@@ -104,6 +111,16 @@ The dataset is divided chronologically into:
 - **20% testing data**
 
 A chronological split is used instead of random sampling to preserve the temporal ordering of financial observations and reduce the risk of look-ahead bias.
+
+### Implemented Models
+
+Three machine learning models have been implemented:
+
+- **Random Forest:** A tree-based ensemble classification model.
+- **Logistic Regression:** A traditional classification model utilizing standardized input features.
+- **Long Short-Term Memory (LSTM):** A recurrent neural network utilizing sequences of 20 trading days to capture temporal relationships.
+
+Each model is implemented in a dedicated Jupyter Notebook and utilizes shared Python modules for data preprocessing, feature engineering, and evaluation.
 
 ### 5. Model Evaluation
 
@@ -140,25 +157,35 @@ These results establish a benchmark for future model development.
 - [x] Perform exploratory data analysis
 - [x] Clean and preprocess historical stock data
 - [x] Engineer initial technical indicators
-- [x] Train an initial Random Forest classifier
-- [x] Evaluate model performance against a baseline
-- [ ] Investigate additional predictive features
-- [ ] Train and evaluate Logistic Regression
-- [ ] Develop an LSTM neural network
+- [x] Train and evaluate Random Forest
+- [x] Train and evaluate Logistic Regression
+- [x] Develop and evaluate an LSTM neural network
+- [x] Implement reusable data preprocessing module
+- [x] Implement reusable feature engineering module
+- [x] Implement standardized model evaluation module
+- [x] Refactor notebooks to reduce duplicated code
+- [x] Verify local notebook execution
 - [ ] Compare model performance
+- [ ] Investigate additional predictive features
 - [ ] Investigate hyperparameter tuning and time-series cross-validation
 - [ ] Document final findings and limitations
 
 ## Getting Started
 
-### 1. Clone the repository
+### 1. Prerequisites
+
+- Python 3.12
+- Git
+- Visual Studio Code with the Python and Jupyter extensions, or Jupyter Notebook
+
+### 2. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/stock-direction-prediction.git
+git clone https://github.com/wyattae/stock-direction-prediction.git
 cd stock-direction-prediction
 ```
 
-### 2. Create a virtual environment
+### 3. Create a virtual environment
 
 ```bash
 python -m venv .venv
@@ -170,25 +197,36 @@ Activate the environment on Windows using Git Bash:
 source .venv/Scripts/activate
 ```
 
-### 3. Install dependencies
+### 4. Install dependencies
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-### 4. Download the dataset
+### 5. Download the dataset
 
-Download the dataset from Kaggle and place the Microsoft stock file at:
+Download the [Huge Stock Market Dataset](https://www.kaggle.com/datasets/borismarjanovic/price-volume-data-for-all-us-stocks-etfs) from Kaggle.
+
+Create the `data/raw/` directory and place the Microsoft stock file at:
 
 ```text
 data/raw/msft.us.txt
 ```
 
-### 5. Run the notebooks
+### 6. Run the notebooks
 
-Open the `notebooks/` directory in VS Code or Jupyter.
+Open the repository in Visual Studio Code and select the `.venv` Python environment as the Jupyter kernel.
 
-Start with `01_exploratory_analysis.ipynb`, followed by `02_random_forest.ipynb`.
+The recommended notebook execution order is:
+
+1. `00_exploratory_analysis.ipynb`
+2. `01_random_forest.ipynb`
+3. `02_logistic_regression.ipynb`
+4. `03_lstm.ipynb`
+
+Each model notebook can be executed independently and imports reusable Python functions from the `src/` directory.
+
+The exploratory analysis notebook is recommended for understanding the dataset but is not required before executing the model notebooks.
 
 ## Limitations
 
