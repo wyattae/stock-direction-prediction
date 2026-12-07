@@ -54,7 +54,13 @@ stock-direction-prediction/
 │   ├── 00_exploratory_analysis.ipynb
 │   ├── 01_random_forest.ipynb
 │   ├── 02_logistic_regression.ipynb
-│   └── 03_lstm.ipynb
+│   ├── 03_lstm.ipynb
+│   └── 04_model_comparison.ipynb
+├── results/
+│   ├── random_forest.json
+│   ├── logistic_regression.json
+│   ├── lstm.json
+│   └── majority_class_baseline.json
 ├── src/
 │   ├── __init__.py
 │   ├── preprocessing.py
@@ -69,7 +75,7 @@ stock-direction-prediction/
 
 - `preprocessing.py`: Dataset loading, data cleaning, and chronological train/test splitting.
 - `features.py`: Feature engineering, target variable creation, and model data preparation.
-- `evaluation.py`: Standardized model evaluation metrics and majority-class baseline comparisons.
+- `evaluation.py`: Standardized model evaluation metrics, majority-class baseline comparisons, and automated export of evaluation results to JSON files.
 
 The shared modules ensure consistent data preparation and evaluation across all three machine learning models while reducing duplicated code.
 
@@ -165,7 +171,7 @@ These results establish a benchmark for future model development.
 - [x] Implement standardized model evaluation module
 - [x] Refactor notebooks to reduce duplicated code
 - [x] Verify local notebook execution
-- [ ] Compare model performance
+- [x] Compare model performance
 - [ ] Investigate additional predictive features
 - [ ] Investigate hyperparameter tuning and time-series cross-validation
 - [ ] Document final findings and limitations
