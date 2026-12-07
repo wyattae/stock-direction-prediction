@@ -1,0 +1,20 @@
+{
+    "Model": "Logistic Regression",
+    "Metrics": {
+        "Accuracy": 0.49403640929064657,
+        "Precision": 0.5833333333333334,
+        "Recall": 0.008663366336633664,
+        "F1 Score": 0.01707317073170732
+    },
+    "Confusion Matrix": [
+        [
+            780,
+            5
+        ],
+        [
+            801,
+            7
+        ]
+    ],
+    "Test Samples": 1593
+}

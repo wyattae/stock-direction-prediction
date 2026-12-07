@@ -1,0 +1,20 @@
+{
+    "Model": "Random Forest",
+    "Metrics": {
+        "Accuracy": 0.4921531701192718,
+        "Precision": 0.4968944099378882,
+        "Recall": 0.09900990099009901,
+        "F1 Score": 0.1651186790505676
+    },
+    "Confusion Matrix": [
+        [
+            704,
+            81
+        ],
+        [
+            728,
+            80
+        ]
+    ],
+    "Test Samples": 1593
+}

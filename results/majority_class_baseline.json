@@ -1,0 +1,20 @@
+{
+    "Model": "Majority-Class Baseline",
+    "Metrics": {
+        "Accuracy": 0.49278091650973005,
+        "Precision": 0.0,
+        "Recall": 0.0,
+        "F1 Score": 0.0
+    },
+    "Confusion Matrix": [
+        [
+            785,
+            0
+        ],
+        [
+            808,
+            0
+        ]
+    ],
+    "Test Samples": 1593
+}
