@@ -26,9 +26,16 @@ def preprocess_data(df):
 
 
 def split_data(X, y, test_size=0.2):
-    return train_test_split(
+    X_train, X_test, y_train, y_test = train_test_split(
         X,
         y,
         test_size=test_size,
         shuffle=False
     )
+
+    # Prevent training targets from crossing
+    # the testing boundary
+    X_train = X_train.iloc[:-1]
+    y_train = y_train.iloc[:-1]
+
+    return X_train, X_test, y_train, y_test

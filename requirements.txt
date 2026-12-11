@@ -1,4 +1,3 @@
-
 # Data processing
 numpy
 pandas
@@ -13,9 +12,6 @@ seaborn
 # Jupyter notebooks
 jupyter
 ipykernel
-
-# Testing
-pytest
 
 # Deep learning
 tensorflow
