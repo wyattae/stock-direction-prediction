@@ -102,7 +102,7 @@ The prediction target was defined as:
 
 | Model | Approach |
 |---|---|
-| Majority-Class Baseline | Establishes a minimum performance benchmark using the training majority class |
+| Majority-Class Baseline | Establishes a reference performance benchmark using the training majority class |
 | Logistic Regression | Linear classification using standardized input features |
 | Random Forest | Ensemble learning using decision trees |
 | LSTM | Recurrent neural network utilizing sequences of 20 trading days |

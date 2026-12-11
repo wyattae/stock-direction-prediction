@@ -304,7 +304,7 @@ Potential opportunities for further research include:
 
 **Wyatt Engel**
 
-Software Engineer | Master of Science in Artificial Intelligence
+Software Engineer | Graduate Student in Artificial Intelligence
 
 Interests include software engineering, artificial intelligence, machine learning, and financial technology.
 
